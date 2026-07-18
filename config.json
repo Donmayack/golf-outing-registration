@@ -1,0 +1,155 @@
+# Golf Outing Registration Site
+
+A reusable registration page for golf outings, styled in a fairway green /
+gold theme in the spirit of driveputtpromote.com. Built as a plain static
+site (HTML/CSS/JS) so it can be hosted for free on Netlify, outside of any
+Veho systems.
+
+Event details now live in `data/config.json`, and there are two ways to
+edit that file for a new outing:
+
+1. **You, directly** — open `data/config.json` in any text editor, change
+   the values, save, and re-deploy (see "Updating the site" below).
+2. **A visual editor at `/admin/`** — a point-and-click form (no code, no
+   JSON syntax) that your clients can use themselves. This is the part
+   that requires the one-time setup below.
+
+## File structure
+
+- `data/config.json` — all event-specific content. This is what changes
+  between outings, whether edited by hand or through `/admin/`.
+- `index.html`, `styles.css`, `script.js` — the page itself. Shouldn't
+  need to change between events.
+- `admin/index.html`, `admin/config.yml` — the visual editor (Decap CMS).
+  `config.yml` defines the edit form's fields; see setup below.
+- `config.js` — no longer used, left in place harmlessly.
+
+## Part 1 — Get the visual editor working (one-time setup)
+
+Because you want your **clients** to edit events themselves without
+touching code, the page needs to move from "drag-and-drop a folder onto
+Netlify" to "hosted from a GitHub repo," so that edits made through the
+visual editor can be saved back automatically. This is a bit of setup
+work up front, but after it's done, editing an event is just filling out
+a form and clicking Publish.
+
+Netlify used to offer a built-in login/edit system for exactly this
+(Netlify Identity + Git Gateway), but **Netlify deprecated that service**,
+so the current standard replacement — used broadly by the Decap CMS
+community — is a free third-party service called
+[**DecapBridge**](https://decapbridge.com). It handles letting your
+clients log in (with Google, Microsoft, or a password you invite them to
+set) without needing a GitHub account themselves.
+
+### Step 1: Put the site on GitHub
+
+1. Create a free account at [github.com](https://github.com) if you don't
+   have one.
+2. Create a new repository (e.g. `golf-outing-registration`).
+3. On the repo's page, use **Add file → Upload files** and drag in every
+   file/folder from this project (`index.html`, `styles.css`, `script.js`,
+   `config.js`, `data/`, `admin/`, `README.md`). No command line needed.
+4. Commit the upload.
+
+### Step 2: Connect that repo to Netlify
+
+1. In Netlify, go to **Add new project → Import an existing project**.
+2. Choose GitHub, authorize if prompted, and select your new repo.
+3. Leave build command blank and publish directory as the repo root, then
+   deploy. You'll get a new Netlify URL for this git-connected site.
+   (You can point your existing custom domain at this new site later, or
+   just start using the new URL — either works.)
+
+### Step 3: Set up DecapBridge
+
+1. Create a free account at [decapbridge.com](https://decapbridge.com)
+   (free tier covers 3 sites / 10 collaborators — plenty for this).
+2. Add your site: pick GitHub, enter your repo as `your-username/golf-outing-registration`.
+3. Create a GitHub access token when prompted (DecapBridge links you
+   straight to github.com/settings/tokens) — a fine-grained token scoped
+   to just this repo's contents is enough. Paste that token into
+   DecapBridge (never paste it anywhere else).
+4. For "Your Decap CMS login URL," enter your Netlify site's admin page,
+   e.g. `https://your-site.netlify.app/admin/index.html`.
+5. Pick **Classic** auth (simple password-based login) unless you'd
+   rather your clients log in with Google/Microsoft, in which case pick
+   **PKCE**.
+6. Click **Create site** — DecapBridge shows you a `backend:` YAML
+   snippet.
+7. Open `admin/config.yml` in this project, and replace the placeholder
+   `backend:` block at the top (clearly marked with comments) with the
+   snippet DecapBridge gave you. Leave everything under `collections:` as
+   it is — that part's already built out to match this site's fields.
+8. Push/upload that updated `config.yml` to GitHub (Netlify will
+   auto-redeploy).
+
+### Step 4: Invite your clients
+
+In the DecapBridge dashboard, open your site and use **Manage
+collaborators** to send an email invite to each client. They'll get a
+link to set up a login (password, Google, or Microsoft), and from then on
+can go straight to `https://your-site.netlify.app/admin/` to edit that
+event's details — no GitHub account, no code.
+
+## Part 2 — Editing an event
+
+Whoever is editing (you or a client), the fields map directly to what's
+on the page: event name, date, time, venue, format, registration
+deadline, contact info, pricing, what's included, schedule, sponsorship
+tiers, the three add-ons, shirt sizes, waiver text, and theme colors.
+Saving/publishing in the CMS commits the change to GitHub, which
+triggers a new Netlify deploy — the live site updates within a minute or
+two.
+
+## Part 3 — Reusing this for a new outing (~10x/year)
+
+Once the setup above is done, running a new outing is just: edit
+`data/config.json` (by hand or via `/admin/`) with that event's details.
+Nothing else about the site needs to change. If a different client is
+running that outing, invite them in DecapBridge and let them fill in
+their own event through `/admin/`.
+
+## Updating the site without the visual editor
+
+If you ever want to skip `/admin/` and just hand-edit `data/config.json`
+yourself: edit the file, then push/upload the change to your GitHub repo
+— Netlify will redeploy automatically. (If you're still on the original
+drag-and-drop Netlify site rather than the GitHub-connected one, you can
+instead just re-zip the folder and drop it on that site's **Deploys**
+tab.)
+
+## Capturing registrations (works today, independent of the above)
+
+The registration form already has `data-netlify="true"` wired up. Once
+live on Netlify, every submission shows up under Site → Forms in your
+Netlify dashboard, and you can turn on email notifications for new
+submissions under Site settings → Forms → Notifications.
+
+## Connecting Shopify for payment (add this later)
+
+The payment step (shown right after someone submits the registration
+form) has a clearly marked placeholder div (`#shopify-slot` in
+`index.html`), with a fallback message pulled from `paymentNote` in
+`data/config.json` in the meantime. When ready:
+
+1. **Shopify Buy Button** — create a product for the event/foursome
+   entry in Shopify Admin, generate a Buy Button embed under Online Store
+   → Buy Button, and paste it inside `#shopify-slot` in `index.html`.
+2. **Shopify Payment Link** — simplest option: generate a Payment Link
+   from a draft order and link to it from the placeholder.
+3. **Cart permalink** — for fully automatic pricing based on add-ons
+   selected, build a Shopify cart permalink URL from the golfer's
+   selections in `script.js`'s `showPaymentStep()` function and redirect
+   there.
+
+Share the store domain and product/variant IDs when you're ready to wire
+this in (never your Shopify API key or password in chat).
+
+## A note on the theme
+
+I approximated driveputtpromote.com's look (deep fairway green, fairway
+gold accent, cream background) using their public logo as an anchor,
+since I don't have a way to inspect their live rendered CSS from here. To
+match exactly, grab their hex codes with a browser inspector and update
+the `theme` section in `data/config.json` (or `styles.css` for anything
+not exposed as a color there).

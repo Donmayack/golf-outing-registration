@@ -1,0 +1,102 @@
+# ============================================================
+# REPLACE THIS "backend:" BLOCK with the snippet DecapBridge gives you
+# after you create your site at decapbridge.com (see README.md — Netlify
+# deprecated the auth service this used to point to, so DecapBridge is
+# the current recommended replacement for exactly this "invite clients by
+# email" use case). Leave everything below "collections:" as-is.
+# ============================================================
+backend:
+  name: git-gateway   # <-- placeholder, DecapBridge will give you the real value
+  branch: main
+
+# Where uploaded images (e.g. a new logo) get stored, and how the site
+# reaches them at runtime.
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+# Editors land straight on the one settings file — no confusing "create
+# new post" collection UI.
+collections:
+  - name: "settings"
+    label: "Event Settings"
+    files:
+      - name: "event"
+        label: "This Event"
+        file: "data/config.json"
+        description: "Everything on the registration page pulls from here. Edit and click Publish — the live site updates in a minute or two."
+        fields:
+          - { label: "Organization Name", name: "orgName", widget: "string" }
+          - { label: "Logo", name: "logoUrl", widget: "image", choose_url: true, required: false }
+
+          - { label: "Event Name", name: "eventName", widget: "string" }
+          - { label: "Tagline", name: "eventTagline", widget: "text" }
+          - { label: "Event Date (as shown to golfers, e.g. 'Friday, September 18, 2026')", name: "eventDate", widget: "string" }
+          - { label: "Event Time / Start", name: "eventTime", widget: "string" }
+          - { label: "Venue Name", name: "venueName", widget: "string" }
+          - { label: "Venue Address", name: "venueAddress", widget: "string" }
+          - { label: "Format (e.g. '4-Person Scramble')", name: "format", widget: "string" }
+          - { label: "Registration Deadline", name: "registrationDeadline", widget: "string" }
+
+          - { label: "Contact Name", name: "contactName", widget: "string" }
+          - { label: "Contact Email", name: "contactEmail", widget: "string" }
+          - { label: "Contact Phone", name: "contactPhone", widget: "string" }
+
+          - label: "Pricing"
+            name: "pricing"
+            widget: "object"
+            fields:
+              - { label: "Individual Golfer Price", name: "individual", widget: "number", value_type: "float" }
+              - { label: "Foursome Price", name: "foursome", widget: "number", value_type: "float" }
+          - { label: "Currency Symbol", name: "currencySymbol", widget: "string", default: "$" }
+
+          - label: "What's Included (shown as a checklist)"
+            name: "whatsIncluded"
+            widget: "list"
+            field: { label: "Item", name: "item", widget: "string" }
+
+          - label: "Day-Of Schedule"
+            name: "schedule"
+            widget: "list"
+            fields:
+              - { label: "Time", name: "time", widget: "string" }
+              - { label: "Activity", name: "activity", widget: "string" }
+
+          - label: "Sponsorship Tiers"
+            name: "sponsorshipTiers"
+            widget: "list"
+            fields:
+              - { label: "Tier Name", name: "name", widget: "string" }
+              - { label: "Price", name: "price", widget: "number", value_type: "float" }
+              - label: "Benefits"
+                name: "benefits"
+                widget: "list"
+                field: { label: "Benefit", name: "benefit", widget: "string" }
+
+          - label: "Registration Add-Ons (exactly 3 — the page has 3 add-on slots)"
+            name: "addOns"
+            widget: "list"
+            min: 3
+            max: 3
+            fields:
+              - { label: "Internal ID — do not change", name: "id", widget: "hidden" }
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Price", name: "price", widget: "number", value_type: "float" }
+
+          - label: "Shirt Sizes Offered"
+            name: "shirtSizes"
+            widget: "list"
+            field: { label: "Size", name: "size", widget: "string" }
+
+          - { label: "Waiver / Liability Text", name: "waiverText", widget: "text" }
+          - { label: "Payment Note (shown until Shopify checkout is connected)", name: "paymentNote", widget: "text" }
+
+          - label: "Theme Colors (leave as-is unless you want to change the look)"
+            name: "theme"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Primary (deep green)", name: "primary", widget: "color" }
+              - { label: "Primary Dark", name: "primaryDark", widget: "color" }
+              - { label: "Accent (gold)", name: "accent", widget: "color" }
+              - { label: "Background Cream", name: "cream", widget: "color" }
+              - { label: "Text Color", name: "text", widget: "color" }

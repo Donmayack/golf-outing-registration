@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Outing Registration</title>
+<meta name="description" content="Register to golf, sponsor, or bring a foursome to our annual golf outing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span id="topbar-org"></span>
+    <span>Questions? <a id="topbar-contact" href="#"></a></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <img class="logo" id="hero-logo" src="" alt="Event logo">
+    <h1 id="hero-eventname">Event Name</h1>
+    <p class="tagline" id="hero-tagline">Tagline</p>
+    <div class="badges">
+      <span class="badge">📅 <strong id="badge-date"></strong></span>
+      <span class="badge">📍 <strong id="badge-venue"></strong></span>
+      <span class="badge">⛳ <strong id="badge-format"></strong></span>
+    </div>
+    <a href="#register" class="cta-button">Register Now</a>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-title">
+      <h2>Event Details</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card"><div class="icon">📅</div><h4>Date</h4><p id="detail-date"></p></div>
+      <div class="info-card"><div class="icon">⏰</div><h4>Time</h4><p id="detail-time"></p></div>
+      <div class="info-card"><div class="icon">📍</div><h4>Venue</h4><p id="detail-venue"></p></div>
+      <div class="info-card"><div class="icon">⛳</div><h4>Format</h4><p id="detail-format"></p></div>
+      <div class="info-card"><div class="icon">⏳</div><h4>Registration Deadline</h4><p id="detail-deadline"></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>What's Included</h2>
+    </div>
+    <ul class="included-list" id="included-list"></ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-title">
+      <h2>Day-Of Schedule</h2>
+    </div>
+    <div class="schedule-list" id="schedule-list"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>Sponsorship Opportunities</h2>
+      <p>Sponsoring this outing helps fund the cause and puts your brand in front of every golfer on the course.</p>
+    </div>
+    <div class="tier-grid" id="tier-grid"></div>
+  </div>
+</section>
+
+<section class="alt" id="register">
+  <div class="container">
+    <div class="section-title">
+      <h2>Register to Golf</h2>
+      <p>Choose individual or foursome registration below. Payment instructions follow once your registration is submitted.</p>
+    </div>
+
+    <form id="reg-form" class="reg-form" name="golf-outing-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <!-- Netlify form detection fields -->
+      <input type="hidden" name="form-name" value="golf-outing-registration">
+      <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+      <input type="hidden" name="computed_total" id="computed_total" value="0">
+
+      <div class="type-toggle">
+        <label><input type="radio" name="registration_type" value="individual" checked onchange="onTypeChange()"><span>Individual Golfer</span><small id="price-individual-label"></small></label>
+        <label><input type="radio" name="registration_type" value="foursome" onchange="onTypeChange()"><span>Full Foursome</span><small id="price-foursome-label"></small></label>
+      </div>
+
+      <div class="field-row">
+        <div>
+          <label class="field-label">Team / Company Name (optional)</label>
+          <input type="text" name="team_name">
+        </div>
+      </div>
+
+      <!-- Golfer 1 -->
+      <fieldset class="golfer-block" id="golfer-1">
+        <legend>Golfer 1</legend>
+        <div class="field-row">
+          <div><label class="field-label">Full Name *</label><input type="text" name="golfer1_name" required></div>
+          <div><label class="field-label">Email *</label><input type="email" name="golfer1_email" required></div>
+          <div><label class="field-label">Phone</label><input type="tel" name="golfer1_phone"></div>
+        </div>
+        <div class="field-row">
+          <div><label class="field-label">Shirt Size</label><select name="golfer1_shirt" class="shirt-select"></select></div>
+          <div><label class="field-label">Handicap (optional)</label><input type="text" name="golfer1_handicap"></div>
+          <div><label class="field-label">Dietary Restrictions</label><input type="text" name="golfer1_diet"></div>
+        </div>
+      </fieldset>
+
+      <!-- Golfer 2-4, shown for foursome -->
+      <fieldset class="golfer-block hidden" id="golfer-2">
+        <legend>Golfer 2</legend>
+        <div class="field-row">
+          <div><label class="field-label">Full Name</label><input type="text" name="golfer2_name"></div>
+          <div><label class="field-label">Email</label><input type="email" name="golfer2_email"></div>
+          <div><label class="field-label">Phone</label><input type="tel" name="golfer2_phone"></div>
+        </div>
+        <div class="field-row">
+          <div><label class="field-label">Shirt Size</label><select name="golfer2_shirt" class="shirt-select"></select></div>
+          <div><label class="field-label">Handicap (optional)</label><input type="text" name="golfer2_handicap"></div>
+          <div><label class="field-label">Dietary Restrictions</label><input type="text" name="golfer2_diet"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="golfer-block hidden" id="golfer-3">
+        <legend>Golfer 3</legend>
+        <div class="field-row">
+          <div><label class="field-label">Full Name</label><input type="text" name="golfer3_name"></div>
+          <div><label class="field-label">Email</label><input type="email" name="golfer3_email"></div>
+          <div><label class="field-label">Phone</label><input type="tel" name="golfer3_phone"></div>
+        </div>
+        <div class="field-row">
+          <div><label class="field-label">Shirt Size</label><select name="golfer3_shirt" class="shirt-select"></select></div>
+          <div><label class="field-label">Handicap (optional)</label><input type="text" name="golfer3_handicap"></div>
+          <div><label class="field-label">Dietary Restrictions</label><input type="text" name="golfer3_diet"></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="golfer-block hidden" id="golfer-4">
+        <legend>Golfer 4</legend>
+        <div class="field-row">
+          <div><label class="field-label">Full Name</label><input type="text" name="golfer4_name"></div>
+          <div><label class="field-label">Email</label><input type="email" name="golfer4_email"></div>
+          <div><label class="field-label">Phone</label><input type="tel" name="golfer4_phone"></div>
+        </div>
+        <div class="field-row">
+          <div><label class="field-label">Shirt Size</label><select name="golfer4_shirt" class="shirt-select"></select></div>
+          <div><label class="field-label">Handicap (optional)</label><input type="text" name="golfer4_handicap"></div>
+          <div><label class="field-label">Dietary Restrictions</label><input type="text" name="golfer4_diet"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Add-Ons</legend>
+        <div class="addon-row">
+          <input type="checkbox" name="addon-1" id="addon-1" data-price="0" onchange="updateTotal()">
+          <label for="addon-1" id="addon-1-label">Add-on 1</label>
+          <span class="addon-price" id="addon-1-price"></span>
+        </div>
+        <div class="addon-row">
+          <input type="checkbox" name="addon-2" id="addon-2" data-price="0" onchange="updateTotal()">
+          <label for="addon-2" id="addon-2-label">Add-on 2</label>
+          <span class="addon-price" id="addon-2-price"></span>
+        </div>
+        <div class="addon-row">
+          <input type="checkbox" name="addon-3" id="addon-3" data-price="0" onchange="updateTotal()">
+          <label for="addon-3" id="addon-3-label">Add-on 3</label>
+          <span class="addon-price" id="addon-3-price"></span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Notes</legend>
+        <textarea name="notes" rows="3" placeholder="Anything else we should know?"></textarea>
+      </fieldset>
+
+      <div class="waiver-row">
+        <input type="checkbox" id="waiver" name="waiver_accepted" required>
+        <label for="waiver" id="waiver-text"></label>
+      </div>
+
+      <div class="total-bar">
+        <span>Estimated Total</span>
+        <span class="amount" id="total-amount">$0</span>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="cta-button">Submit Registration</button>
+      </div>
+    </form>
+
+    <!-- Payment step: shown after successful Netlify submission -->
+    <div class="payment-step hidden" id="payment-step">
+      <h2>You're registered! 🎉</h2>
+      <p>Thanks for signing up. Here's how payment works for this event:</p>
+      <div class="shopify-slot" id="shopify-slot">
+        Shopify checkout goes here.
+        <!--
+          When ready, paste your Shopify Buy Button embed code
+          (Shopify Admin > Online Store > Buy Button) inside this div,
+          or replace this block with a link to a Shopify Payment Link
+          or cart permalink. See README.md for options.
+        -->
+        <p id="payment-note-fallback"></p>
+      </div>
+      <p>A confirmation of your registration details has also been recorded.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p id="footer-eventname"></p>
+    <p>Questions? Contact <span id="footer-contact-name"></span> — <a id="footer-contact-email" href="#"></a> — <span id="footer-contact-phone"></span></p>
+    <p style="opacity:.6; font-size:12px;"><a href="/admin/">Event organizer login</a></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
